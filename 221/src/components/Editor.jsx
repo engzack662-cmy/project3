@@ -1,0 +1,2 @@
+import {useEffect,useRef} from 'react'
+export default function Editor({language,value,onChange}){const ref=useRef(null);useEffect(()=>{if(!ref.current)return;ref.current.value=value},[]);return <textarea ref={ref} spellCheck="false" onChange={e=>onChange(e.target.value)} value={value} className="min-h-[440px] w-full resize-y bg-[#101827] p-5 font-mono text-sm leading-7 text-emerald-200 outline-none" aria-label={`${language} code editor`}/>}
